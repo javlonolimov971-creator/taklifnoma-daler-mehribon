@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Daler & Mehribon | To'y Taklifnomasi</title>
+  <meta name="description" content="Daler va Mehribonning nikoh to'yi taklifnomasi. 30-Noyabr, 14:00. Sizni baxtli kunimizning guvohi bo'lishga taklif etamiz!">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: {
+              50: '#FBF8F0',
+              100: '#F5EDD6',
+              200: '#EBD9A8',
+              300: '#DFC27A',
+              400: '#D4AF37',
+              500: '#C5A059',
+              600: '#A9843E',
+              700: '#8C6A2F',
+              800: '#6E5124',
+              900: '#4F3818',
+            },
+            ivory: {
+              50: '#FDFBF7',
+              100: '#FAF7F2',
+              200: '#F5EFE6',
+              300: '#EFE7DA',
+            },
+            charcoal: {
+              DEFAULT: '#2A2724',
+              light: '#746E65',
+              dark: '#1A1816',
+            }
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            display: ['Playfair Display', 'Georgia', 'serif'],
+            script: ['Alex Brush', 'cursive'],
+            sans: ['Montserrat', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@200;300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-ivory-100 text-charcoal font-sans selection:bg-gold-500 selection:text-white relative min-h-screen">
+
+  <!-- Falling Golden Dust & Petals Canvas -->
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- ========================================================================
+       0. LUXURY ENVELOPE OPENING OVERLAY (MOBILE & DESKTOP FIRST IMPRESSION)
+       ======================================================================== -->
+  <div id="envelope-screen" class="px-4 text-center">
+    <div class="max-w-md w-full bg-white/90 backdrop-blur-md p-8 md:p-12 rounded-3xl border border-gold-500/30 shadow-2xl relative overflow-hidden">
+      <!-- Decorative Corner Flourishes -->
+      <div class="absolute top-3 left-3 text-gold-500/40 text-xl font-serif">❖</div>
+      <div class="absolute top-3 right-3 text-gold-500/40 text-xl font-serif">❖</div>
+      <div class="absolute bottom-3 left-3 text-gold-500/40 text-xl font-serif">❖</div>
+      <div class="absolute bottom-3 right-3 text-gold-500/40 text-xl font-serif">❖</div>
+
+      <!-- Wax Seal Button -->
+      <div class="flex justify-center mb-6">
+        <div id="wax-seal" class="wax-seal group" title="Taklifnomani ochish uchun bosing">
+          <span class="font-serif text-2xl font-bold text-white tracking-widest drop-shadow">D&M</span>
+        </div>
+      </div>
+
+      <p class="font-script text-3xl md:text-4xl text-gold-600 mb-2">To'y Taklifnomasi</p>
+      <h2 class="font-serif text-2xl md:text-3xl font-semibold tracking-wide text-charcoal mb-3">
+        Daler & Mehribon
+      </h2>
+      <div class="w-16 h-[1px] bg-gold-400 mx-auto my-3"></div>
+      <p class="text-charcoal-light text-xs md:text-sm font-light tracking-widest uppercase mb-6">
+        30-Noyabr • 14:00
+      </p>
+
+      <p class="text-charcoal-light text-sm italic font-serif mb-8">
+        "Hurmatli aziz mehmonimiz! Sizni hayotimizdagi eng unutilmas tantanaga taklif qilishdan mamnunmiz."
+      </p>
+
+      <button id="open-invitation-btn" class="btn-gold w-full py-3.5 px-6 rounded-full text-sm font-semibold tracking-widest uppercase flex items-center justify-center gap-2 group">
+        <span>Taklifnomani ochish</span>
+        <i class="fa-solid fa-envelope-open transition-transform group-hover:scale-110"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FLOATING AUDIO TOGGLE WIDGET
+       ======================================================================== -->
+  <button id="music-toggle" class="music-toggle-btn group" aria-label="Musiqani yoqish yoki to'xtatish" title="Musiqa">
+    <div class="vinyl-disc relative flex items-center justify-center">
+      <i class="fa-solid fa-compact-disc text-xl text-gold-600 group-hover:text-gold-700"></i>
+    </div>
+    <div class="absolute -top-8 bg-charcoal/80 text-white text-[10px] py-1 px-2.5 rounded-full pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+      Musiqa
+    </div>
+  </button>
+
+  <!-- Hidden Audio Element (fallback to synthesized romantic harp/piano) -->
+  <audio id="wedding-audio" loop preload="none"></audio>
+
+  <!-- ========================================================================
+       MAIN WRAPPER
+       ======================================================================== -->
+  <main class="relative z-20 max-w-2xl mx-auto px-4 sm:px-6 py-6 md:py-12 space-y-20 md:space-y-28">
+
+    <!-- ======================================================================
+         1. HERO SECTION (ISMLAR, MONOGRAMMA, COUNTDOWN)
+         ====================================================================== -->
+    <section id="hero" class="text-center pt-8 md:pt-14 pb-8 relative hero-animate">
+      
+      <!-- Top Flourish / Bismillah -->
+      <div class="mb-5 inline-block opacity-80 hover:opacity-100 transition-opacity">
+        <p class="font-serif italic text-gold-700 text-sm tracking-widest uppercase">
+          Bismillohir Rohmanir Rohiym
+        </p>
+      </div>
+
+      <!-- Monogram Crest -->
+      <div class="flex justify-center mb-6">
+        <div class="monogram-crest w-24 h-24 md:w-28 md:h-28 rounded-full border border-gold-500/40 flex items-center justify-center bg-white/70 shadow-lg backdrop-blur-sm transition-transform hover:scale-105 duration-500">
+          <div class="w-20 h-20 md:w-24 md:h-24 rounded-full border border-gold-500/30 flex items-center justify-center">
+            <span class="font-serif text-3xl md:text-4xl font-semibold text-gold-gradient tracking-widest">
+              D&M
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtitle -->
+      <p class="font-sans text-xs md:text-sm tracking-[0.25em] uppercase text-charcoal-light font-medium mb-3">
+        Nikoh Oqshomi
+      </p>
+
+      <!-- Bride & Groom Names -->
+      <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight mb-2 leading-none">
+        <span class="text-gold-gradient block mb-1">Daler</span>
+        <span class="font-script text-4xl sm:text-5xl text-gold-500 my-1 block font-normal">&amp;</span>
+        <span class="text-gold-gradient block">Mehribon</span>
+      </h1>
+
+      <!-- Date Badge -->
+      <div class="my-6 inline-flex items-center gap-3 px-6 py-2 rounded-full border border-gold-400/40 bg-white/60 shadow-sm backdrop-blur-sm">
+        <span class="text-gold-600 text-xs font-semibold tracking-widest uppercase">30 • Noyabr • 14:00</span>
+      </div>
+
+      <!-- Invitation Text -->
+      <p class="font-serif italic text-lg sm:text-xl md:text-2xl text-charcoal-light max-w-lg mx-auto leading-relaxed mb-8 px-4">
+        "Sizni baxtli kunimizning guvohi bo'lishga va quvonchimizga sherik bo'lishga chin qalbimizdan taklif etamiz!"
+      </p>
+
+      <!-- COUNTDOWN TIMER -->
+      <div class="gold-card p-6 md:p-8 rounded-3xl max-w-lg mx-auto shadow-xl">
+        <p class="font-sans text-[11px] uppercase tracking-[0.2em] text-gold-700 font-semibold mb-5 flex items-center justify-center gap-2">
+          <i class="fa-regular fa-clock"></i>
+          <span>To'ygacha qolgan vaqt</span>
+        </p>
+
+        <div class="grid grid-cols-4 gap-2 sm:gap-4">
+          <!-- Days -->
+          <div class="flex flex-col items-center p-3 rounded-2xl bg-ivory-50 border border-gold-300/30">
+            <span id="cd-days" class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-gold-700">00</span>
+            <span class="text-[10px] sm:text-xs uppercase tracking-wider text-charcoal-light mt-1">Kun</span>
+          </div>
+          <!-- Hours -->
+          <div class="flex flex-col items-center p-3 rounded-2xl bg-ivory-50 border border-gold-300/30">
+            <span id="cd-hours" class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-gold-700">00</span>
+            <span class="text-[10px] sm:text-xs uppercase tracking-wider text-charcoal-light mt-1">Soat</span>
+          </div>
+          <!-- Minutes -->
+          <div class="flex flex-col items-center p-3 rounded-2xl bg-ivory-50 border border-gold-300/30">
+            <span id="cd-minutes" class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-gold-700">00</span>
+            <span class="text-[10px] sm:text-xs uppercase tracking-wider text-charcoal-light mt-1">Daqiqa</span>
+          </div>
+          <!-- Seconds -->
+          <div class="flex flex-col items-center p-3 rounded-2xl bg-ivory-50 border border-gold-300/30">
+            <span id="cd-seconds" class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-gold-700">00</span>
+            <span class="text-[10px] sm:text-xs uppercase tracking-wider text-charcoal-light mt-1">Soniya</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animated Scroll Down Cue -->
+      <div class="mt-10 flex flex-col items-center justify-center opacity-70 hover:opacity-100 transition-opacity">
+        <a href="#details" class="flex flex-col items-center text-xs tracking-widest text-gold-700 uppercase gap-2 group">
+          <span>Tafsilotlar</span>
+          <div class="w-5 h-8 border border-gold-500/50 rounded-full flex justify-center p-1">
+            <div class="w-1 h-2 bg-gold-600 rounded-full animate-bounce"></div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. ROMANTIC QUOTE SECTION (SEVGI QISSASI)
+         ====================================================================== -->
+    <section class="text-center py-4 relative reveal-on-scroll">
+      <div class="gold-card p-8 md:p-10 rounded-3xl relative overflow-hidden">
+        <span class="font-serif text-5xl md:text-6xl text-gold-400/40 select-none leading-none block mb-2">“</span>
+        <blockquote class="font-serif text-xl sm:text-2xl md:text-3xl italic text-charcoal leading-relaxed mb-4 max-w-lg mx-auto">
+          Ikki qalbning bir butun bo'lib birlashgan, mehr va sadoqat bilan qurilajak yangi oilamizning ilk qadamlariga xush kelibsiz.
+        </blockquote>
+        <div class="w-12 h-[1px] bg-gold-400 mx-auto my-4"></div>
+        <cite class="font-script text-2xl md:text-3xl text-gold-600 block not-italic">
+          Daler & Mehribon
+        </cite>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. EVENT DETAILS CARD (SANA, VAQT VA MANZIL)
+         ====================================================================== -->
+    <section id="details" class="scroll-mt-8 reveal-on-scroll">
+      <div class="text-center mb-8">
+        <p class="text-xs uppercase tracking-[0.25em] text-gold-700 font-semibold mb-1">Tafsilotlar</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">To'y Marosimi</h2>
+        <div class="w-12 h-[2px] bg-gold-500 mx-auto mt-3"></div>
+      </div>
+
+      <div class="gold-card rounded-3xl p-6 sm:p-8 md:p-10 shadow-xl space-y-8">
+        <!-- Date & Time Info -->
+        <div class="flex flex-col sm:flex-row items-center justify-around gap-6 py-4 border-b border-gold-300/30 text-center sm:text-left">
+          <!-- Date -->
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-gold-50 flex items-center justify-center border border-gold-400/30 text-gold-600 text-2xl">
+              <i class="fa-regular fa-calendar-check"></i>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-widest text-charcoal-light font-medium">To'y Sanasi</p>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-charcoal">30-Noyabr, 2026</h3>
+              <p class="text-xs text-gold-700">Dushanba kuni</p>
+            </div>
+          </div>
+
+          <!-- Time -->
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-gold-50 flex items-center justify-center border border-gold-400/30 text-gold-600 text-2xl">
+              <i class="fa-regular fa-clock"></i>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-widest text-charcoal-light font-medium">Boshlanish Vaqti</p>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-charcoal">Soat 14:00</h3>
+              <p class="text-xs text-gold-700">Tantanali kutib olish</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Address -->
+        <div class="text-center space-y-3 pt-2">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-gold-100 text-gold-700 text-xl mb-1">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+          <p class="text-xs uppercase tracking-widest text-charcoal-light font-medium">Manzil</p>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-charcoal">Xo'jayduk qishlog'i</h3>
+          <p class="text-sm text-charcoal-light max-w-md mx-auto leading-relaxed">
+            Samarqand viloyati, Urgut tumani<br>
+            <span class="text-xs tracking-wide">39.400759, 67.102968</span>
+          </p>
+        </div>
+
+        <!-- Interactive map preview: opens Google Maps on click -->
+        <a href="https://www.google.com/maps/?q=39.400759,67.102968" target="_blank" rel="noopener noreferrer"
+           class="block rounded-2xl border border-gold-300/40 overflow-hidden shadow-sm hover:shadow-md transition-all group"
+           aria-label="Manzilni Google Maps orqali ochish">
+          <div class="map-preview relative h-40 sm:h-48 flex items-center justify-center">
+            <span class="w-14 h-14 rounded-full bg-white/85 border border-gold-400/50 flex items-center justify-center shadow-md">
+              <i class="fa-solid fa-location-dot text-gold-700 text-2xl group-hover:scale-110 transition-transform"></i>
+            </span>
+            <span class="absolute bottom-3 inset-x-3 mx-auto w-fit px-4 py-2 rounded-full bg-white/90 border border-gold-400/40 text-gold-700 text-[11px] font-semibold tracking-wider flex items-center gap-2">
+              <i class="fa-brands fa-google text-sm"></i>
+              <span>Google Maps orqali ochish</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- Add to Calendar Links -->
+        <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+          <a id="add-google-cal" href="#" class="text-xs text-gold-700 hover:text-gold-800 font-medium tracking-wider flex items-center gap-1.5 transition-colors">
+            <i class="fa-solid fa-calendar-plus"></i>
+            <span>Google Taqvimga qo'shish</span>
+          </a>
+          <span class="text-gold-300">•</span>
+          <a id="download-ics" href="#" class="text-xs text-gold-700 hover:text-gold-800 font-medium tracking-wider flex items-center gap-1.5 transition-colors">
+            <i class="fa-solid fa-apple-whole"></i>
+            <span>Apple / Outlook (.ics)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. RSVP SECTION (INTERACTIVE CONFIRMATION FORM)
+         ====================================================================== -->
+    <section id="rsvp" class="scroll-mt-8 reveal-on-scroll">
+      <div class="text-center mb-8">
+        <p class="text-xs uppercase tracking-[0.25em] text-gold-700 font-semibold mb-1">Tashrif</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Tashrifingizni Tasdiqlang</h2>
+        <p class="text-xs sm:text-sm text-charcoal-light mt-2 max-w-md mx-auto">
+          Biz uchun har bir aziz mehmonimizning tashrifi muhim. Iltimos, o'z javobingizni qoldiring.
+        </p>
+        <div class="w-12 h-[2px] bg-gold-500 mx-auto mt-3"></div>
+      </div>
+
+      <div class="gold-card rounded-3xl p-6 sm:p-8 md:p-10 shadow-2xl max-w-xl mx-auto">
+        <form id="rsvp-form" class="space-y-5">
+          <!-- Full Name -->
+          <div>
+            <label for="rsvp-name" class="block text-xs uppercase tracking-wider font-semibold text-charcoal mb-1.5">
+              Ism va Familiyangiz <span class="text-gold-600">*</span>
+            </label>
+            <input type="text" id="rsvp-name" required placeholder="Masalan: Sardor Rahimov"
+                   class="w-full px-4 py-3 rounded-xl border border-gold-300/60 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 bg-white/90 text-sm outline-none transition-all">
+          </div>
+
+          <!-- Phone Number -->
+          <div>
+            <label for="rsvp-phone" class="block text-xs uppercase tracking-wider font-semibold text-charcoal mb-1.5">
+              Telefon raqamingiz
+            </label>
+            <input type="tel" id="rsvp-phone" placeholder="+998 90 123 45 67"
+                   class="w-full px-4 py-3 rounded-xl border border-gold-300/60 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 bg-white/90 text-sm outline-none transition-all">
+          </div>
+
+          <!-- Attendance Choice -->
+          <div>
+            <label class="block text-xs uppercase tracking-wider font-semibold text-charcoal mb-2">
+              To'yga tashrif buyurasizmi? <span class="text-gold-600">*</span>
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <input type="radio" id="attending-yes" name="attendance" value="ha" checked class="hidden custom-radio">
+                <label for="attending-yes" class="block text-center py-3 px-4 rounded-xl border border-gold-300/60 cursor-pointer text-xs sm:text-sm font-medium transition-all hover:bg-gold-50">
+                  💐 Albatta, boraman
+                </label>
+              </div>
+              <div>
+                <input type="radio" id="attending-no" name="attendance" value="yoq" class="hidden custom-radio">
+                <label for="attending-no" class="block text-center py-3 px-4 rounded-xl border border-gold-300/60 cursor-pointer text-xs sm:text-sm font-medium transition-all hover:bg-gold-50">
+                  🕊️ Afsuski, bora olmayman
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Guest Count -->
+          <div>
+            <label for="rsvp-guests" class="block text-xs uppercase tracking-wider font-semibold text-charcoal mb-1.5">
+              Mehmonlar soni
+            </label>
+            <select id="rsvp-guests" class="w-full px-4 py-3 rounded-xl border border-gold-300/60 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 bg-white/90 text-sm outline-none transition-all">
+              <option value="1 kishi">Faqat o'zim (1 kishi)</option>
+              <option value="2 kishi" selected>Juftlik (+1 kishi)</option>
+              <option value="Oila bilan (3+ kishi)">Oila bilan (3+ kishi)</option>
+            </select>
+          </div>
+
+          <!-- Wishes / Message -->
+          <div>
+            <label for="rsvp-message" class="block text-xs uppercase tracking-wider font-semibold text-charcoal mb-1.5">
+              Kelin va Kuyovga tilaklaringiz
+            </label>
+            <textarea id="rsvp-message" rows="3" placeholder="Baxt va saodat tilaymiz..."
+                      class="w-full px-4 py-3 rounded-xl border border-gold-300/60 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 bg-white/90 text-sm outline-none transition-all resize-none"></textarea>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn-gold w-full py-4 rounded-xl font-semibold tracking-widest uppercase text-sm shadow-lg flex items-center justify-center gap-2 group">
+            <span>Javobni Yuborish</span>
+            <i class="fa-solid fa-paper-plane text-xs transition-transform group-hover:translate-x-1"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. WISHES WALL (TILAKLAR DEVORI)
+         ====================================================================== -->
+    <section class="py-4 reveal-on-scroll">
+      <div class="text-center mb-6">
+        <p class="text-xs uppercase tracking-[0.25em] text-gold-700 font-semibold mb-1">Mehmonlardan</p>
+        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">Ezgu Tilaklar</h3>
+        <div class="w-10 h-[1.5px] bg-gold-400 mx-auto mt-2"></div>
+      </div>
+
+      <div id="wishes-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Injected via script.js -->
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         8. FOOTER / MINNATDORCHILIK
+         ====================================================================== -->
+    <footer class="text-center py-12 border-t border-gold-300/40 relative">
+      <div class="flex justify-center mb-4">
+        <span class="font-serif text-3xl font-bold text-gold-gradient tracking-widest">
+          D &amp; M
+        </span>
+      </div>
+      <p class="font-script text-3xl sm:text-4xl text-gold-600 mb-2">Daler &amp; Mehribon</p>
+      <p class="text-xs uppercase tracking-[0.2em] text-charcoal-light font-medium mb-4">
+        30-Noyabr • 14:00
+      </p>
+      <p class="text-xs text-charcoal-light italic max-w-sm mx-auto">
+        Tashrifingiz bizning quvonchimizga quvonch, to'yimizga fayz bag'ishlaydi!
+      </p>
+    </footer>
+
+  </main>
+
+  <!-- ========================================================================
+       RSVP SUCCESS CELEBRATION MODAL
+       ======================================================================== -->
+  <div id="rsvp-modal" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-8 max-w-md w-full text-center border border-gold-400 shadow-2xl relative animate-scale-up">
+      <!-- Success Icon -->
+      <div class="w-16 h-16 rounded-full bg-gold-100 border-2 border-gold-400 flex items-center justify-center mx-auto mb-4 text-gold-700 text-2xl shadow-inner">
+        <i class="fa-solid fa-heart"></i>
+      </div>
+
+      <p class="font-script text-3xl text-gold-600 mb-1">Katta Rahmat!</p>
+      <h3 class="font-serif text-2xl font-bold text-charcoal mb-2">
+        <span id="modal-guest-name">Aziz Mehmonimiz</span>,
+      </h3>
+      <p class="text-sm text-charcoal-light font-light leading-relaxed mb-6">
+        Sizning javobingiz muvaffaqiyatli qabul qilindi. 30-Noyabr kuni sizni to'yimizda ko'rishdan behad baxtiyor bo'lamiz!
+      </p>
+
+      <button id="close-modal-btn" class="btn-gold py-3 px-8 rounded-full text-xs font-semibold tracking-widest uppercase">
+        Yopish
+      </button>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
