@@ -57,6 +57,6 @@ Faylni to'g'ridan-to'g'ri brauzerda ochishingiz yoki VS Code "Live Server" kenga
 ## 🌐 GitHub va Vercel
 
 - GitHub: https://github.com/javlonolimov971-creator/taklifnoma-daler-mehribon
-- Vercel (production): https://taklifnoma-daler-mehribon.vercel.app
+- Vercel (production): https://imronbek-nilufar.vercel.app
 
 GitHub repositoriyasi Vercel loyihasiga ulangan: `main` branchga yangi commit yuborilsa, sayt avtomatik qayta deploy qilinadi. Statik fayllar (`index.html`, `style.css`, `script.js`) to'g'ridan-to'g'ri ildizdan xizmat qiladi, build bosqichi talab qilinmaydi.
