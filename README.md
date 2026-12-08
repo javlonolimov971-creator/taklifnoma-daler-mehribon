@@ -13,11 +13,11 @@ Zamonaviy **Web Motion animatsiyalari** hamda **Luxury Minimalist UX/UI** dizayn
 2. **Bosh bo'lim (Hero Section):**
    - "D & M" aylanuvchi oltin monogramma gerbi.
    - Oltin porlovchi ("Gold Shimmer / Gradient") matnda **Imombek & Nilufar** ismlari.
-   - 22-Dekabr 14:00 gacha real vaqt rejimida ishlovchi **Countdown Timer** (Kun, Soat, Daqiqa, Soniya).
+   - 22-Dekabr 18:00 gacha real vaqt rejimida ishlovchi **Countdown Timer** (Kun, Soat, Daqiqa, Soniya).
    - "Sizni baxtli kunimizning guvohi bo'lishga taklif etamiz!" taklif matni.
 
 3. **To'y Tafsilotlari (Event Details Card):**
-   - Sana va vaqt: **22-Dekabr, 14:00**.
+   - Sana va vaqt: **22-Dekabr, 18:00**.
    - Manzil: **Yakkasaroy to'yxonasi, Urgut tumani, Samarqand viloyati** (`39.400759, 67.102968`).
    - Bosiladigan xarita ko'rinishidagi tugma: ustiga bosilganda manzil **Google Maps**da ochiladi.
    - **Taqvimga qo'shish**: Google Calendar va Apple/Outlook `.ics` faylini bir marta bosishda saqlash (manzil taqvimga ham qo'shiladi).

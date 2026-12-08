@@ -1,6 +1,6 @@
 /**
  * Luxury Wedding Invitation Script
- * Bride & Groom: Imombek & Nilufar | Date: 22-Dekabr, 14:00
+ * Bride & Groom: Imombek & Nilufar | Date: 22-Dekabr, 18:00
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ==========================================================================
-   1. COUNTDOWN TIMER (22-Dekabr, 14:00)
+   1. COUNTDOWN TIMER (22-Dekabr, 18:00)
    ========================================================================== */
 function initCountdown() {
   const daysEl = document.getElementById('cd-days');
@@ -26,13 +26,13 @@ function initCountdown() {
 
   if (!daysEl) return;
 
-  // Target date: December 22 at 14:00 (Tashkent Time UTC+5)
+  // Target date: December 22 at 18:00 (Tashkent Time UTC+5)
   const currentYear = new Date().getFullYear();
-  let targetDate = new Date(`${currentYear}-12-22T14:00:00+05:00`).getTime();
+  let targetDate = new Date(`${currentYear}-12-22T18:00:00+05:00`).getTime();
 
   // If already passed in this year, set to upcoming December 22
   if (Date.now() > targetDate) {
-    targetDate = new Date(`${currentYear + 1}-12-22T14:00:00+05:00`).getTime();
+    targetDate = new Date(`${currentYear + 1}-12-22T18:00:00+05:00`).getTime();
   }
 
   function update() {
@@ -491,14 +491,14 @@ function initCalendarLinks() {
   const icsBtn = document.getElementById('download-ics');
 
   const title = encodeURIComponent("Imombek & Nilufar - Nikoh To'yi");
-  const details = encodeURIComponent("Sizni baxtli kunimizning guvohi bo'lishga taklif etamiz! To'y 22-Dekabr kuni soat 14:00 da boshlanadi.");
+  const details = encodeURIComponent("Sizni baxtli kunimizning guvohi bo'lishga taklif etamiz! To'y 22-Dekabr kuni soat 18:00 da boshlanadi.");
   const location = encodeURIComponent("Yakkasaroy to'yxonasi, Kirip shahri, Qorako'l tumani, Buxoro viloyati");
 
   const now = new Date();
   let year = now.getFullYear();
-  if (now > new Date(`${year}-12-22T14:00:00+05:00`)) year += 1;
-  const startTime = `${year}1222T090000Z`;
-  const endTime = `${year}1222T130000Z`;
+  if (now > new Date(`${year}-12-22T18:00:00+05:00`)) year += 1;
+  const startTime = `${year}1222T130000Z`;
+  const endTime = `${year}1222T170000Z`;
 
   if (googleBtn) {
     const googleUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${startTime}/${endTime}&details=${details}&location=${location}`;
@@ -515,7 +515,7 @@ function initCalendarLinks() {
         'PRODID:-//Imombek va Nilufar//To\'y Taklifnomasi//UZ',
         'BEGIN:VEVENT',
         `SUMMARY:Imombek & Nilufar - Nikoh To'yi`,
-        `DESCRIPTION:Sizni baxtli kunimizning guvohi bo'lishga taklif etamiz! To'y 22-Dekabr kuni soat 14:00 da boshlanadi.`,
+        `DESCRIPTION:Sizni baxtli kunimizning guvohi bo'lishga taklif etamiz! To'y 22-Dekabr kuni soat 18:00 da boshlanadi.`,
         `LOCATION:Yakkasaroy to'yxonasi, Kirip shahri, Qorako'l tumani, Buxoro viloyati`,
         `DTSTART:${startTime}`,
         `DTEND:${endTime}`,
