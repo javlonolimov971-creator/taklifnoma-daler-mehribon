@@ -1,6 +1,6 @@
 /**
  * Luxury Wedding Invitation Script
- * Bride & Groom: Imronbek & Nilufar | Date: 22-Dekabr, 14:00
+ * Bride & Groom: Imombek & Nilufar | Date: 22-Dekabr, 14:00
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -434,12 +434,12 @@ function initWishesWall() {
   const defaultWishes = [
     {
       name: "Akmal & Madina",
-      message: "Imronbek va Nilufar! Baxtingiz bir umrlik, xonadoningiz doimo quvonch va fayzga to'la bo'lsin! 🕊️💍",
+      message: "Imombek va Nilufar! Baxtingiz bir umrlik, xonadoningiz doimo quvonch va fayzga to'la bo'lsin! 🕊️💍",
       date: "Kecha"
     },
     {
       name: "Sardorbek",
-      message: "Do'stim Imronbek, chiroyli oila sohibi bo'lishing bilan tabriklayman! Qoshlaridek qora ko'zli shiringina farzandlar nasib etsin!",
+      message: "Do'stim Imombek, chiroyli oila sohibi bo'lishing bilan tabriklayman! Qoshlaridek qora ko'zli shiringina farzandlar nasib etsin!",
       date: "Bugun"
     },
     {
@@ -490,7 +490,7 @@ function initCalendarLinks() {
   const googleBtn = document.getElementById('add-google-cal');
   const icsBtn = document.getElementById('download-ics');
 
-  const title = encodeURIComponent("Imronbek & Nilufar - Nikoh To'yi");
+  const title = encodeURIComponent("Imombek & Nilufar - Nikoh To'yi");
   const details = encodeURIComponent("Sizni baxtli kunimizning guvohi bo'lishga taklif etamiz! To'y 22-Dekabr kuni soat 14:00 da boshlanadi.");
   const location = encodeURIComponent("Yakkasaroy to'yxonasi, Kirip shahri, Qorako'l tumani, Buxoro viloyati");
 
@@ -512,9 +512,9 @@ function initCalendarLinks() {
       const icsContent = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
-        'PRODID:-//Imronbek va Nilufar//To\'y Taklifnomasi//UZ',
+        'PRODID:-//Imombek va Nilufar//To\'y Taklifnomasi//UZ',
         'BEGIN:VEVENT',
-        `SUMMARY:Imronbek & Nilufar - Nikoh To'yi`,
+        `SUMMARY:Imombek & Nilufar - Nikoh To'yi`,
         `DESCRIPTION:Sizni baxtli kunimizning guvohi bo'lishga taklif etamiz! To'y 22-Dekabr kuni soat 14:00 da boshlanadi.`,
         `LOCATION:Yakkasaroy to'yxonasi, Kirip shahri, Qorako'l tumani, Buxoro viloyati`,
         `DTSTART:${startTime}`,
@@ -528,7 +528,7 @@ function initCalendarLinks() {
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.setAttribute('download', 'Imronbek_Nilufar_Toy.ics');
+      link.setAttribute('download', 'Imombek_Nilufar_Toy.ics');
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);

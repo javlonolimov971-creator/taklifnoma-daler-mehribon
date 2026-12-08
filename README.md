@@ -1,4 +1,4 @@
-# Imronbek & Nilufar — To'y Taklifnomasi (Wedding Invitation)
+# Imombek & Nilufar — To'y Taklifnomasi (Wedding Invitation)
 
 Zamonaviy **Web Motion animatsiyalari** hamda **Luxury Minimalist UX/UI** dizayniga ega bo'lgan interaktiv mobile-first veb-taklifnoma.
 
@@ -12,7 +12,7 @@ Zamonaviy **Web Motion animatsiyalari** hamda **Luxury Minimalist UX/UI** dizayn
 
 2. **Bosh bo'lim (Hero Section):**
    - "D & M" aylanuvchi oltin monogramma gerbi.
-   - Oltin porlovchi ("Gold Shimmer / Gradient") matnda **Imronbek & Nilufar** ismlari.
+   - Oltin porlovchi ("Gold Shimmer / Gradient") matnda **Imombek & Nilufar** ismlari.
    - 22-Dekabr 14:00 gacha real vaqt rejimida ishlovchi **Countdown Timer** (Kun, Soat, Daqiqa, Soniya).
    - "Sizni baxtli kunimizning guvohi bo'lishga taklif etamiz!" taklif matni.
 
@@ -57,6 +57,6 @@ Faylni to'g'ridan-to'g'ri brauzerda ochishingiz yoki VS Code "Live Server" kenga
 ## 🌐 GitHub va Vercel
 
 - GitHub: https://github.com/javlonolimov971-creator/taklifnoma-daler-mehribon
-- Vercel (production): https://imronbek-nilufar.vercel.app
+- Vercel (production): https://imombek-nilufar.vercel.app
 
 GitHub repositoriyasi Vercel loyihasiga ulangan: `main` branchga yangi commit yuborilsa, sayt avtomatik qayta deploy qilinadi. Statik fayllar (`index.html`, `style.css`, `script.js`) to'g'ridan-to'g'ri ildizdan xizmat qiladi, build bosqichi talab qilinmaydi.
