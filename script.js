@@ -1,6 +1,6 @@
 /**
  * Luxury Wedding Invitation Script
- * Bride & Groom: Daler & Mehribon | Date: 30-Noyabr, 14:00
+ * Bride & Groom: Imronbek & Nilufar | Date: 22-Dekabr, 14:00
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ==========================================================================
-   1. COUNTDOWN TIMER (30-Noyabr, 14:00)
+   1. COUNTDOWN TIMER (22-Dekabr, 14:00)
    ========================================================================== */
 function initCountdown() {
   const daysEl = document.getElementById('cd-days');
@@ -26,13 +26,13 @@ function initCountdown() {
 
   if (!daysEl) return;
 
-  // Target date: November 30 at 14:00 (Tashkent Time UTC+5)
+  // Target date: December 22 at 14:00 (Tashkent Time UTC+5)
   const currentYear = new Date().getFullYear();
-  let targetDate = new Date(`${currentYear}-11-30T14:00:00+05:00`).getTime();
+  let targetDate = new Date(`${currentYear}-12-22T14:00:00+05:00`).getTime();
 
-  // If already passed in this year, set to upcoming November 30
+  // If already passed in this year, set to upcoming December 22
   if (Date.now() > targetDate) {
-    targetDate = new Date(`${currentYear + 1}-11-30T14:00:00+05:00`).getTime();
+    targetDate = new Date(`${currentYear + 1}-12-22T14:00:00+05:00`).getTime();
   }
 
   function update() {
@@ -434,17 +434,17 @@ function initWishesWall() {
   const defaultWishes = [
     {
       name: "Akmal & Madina",
-      message: "Daler va Mehribon! Baxtingiz bir umrlik, xonadoningiz doimo quvonch va fayzga to'la bo'lsin! 🕊️💍",
+      message: "Imronbek va Nilufar! Baxtingiz bir umrlik, xonadoningiz doimo quvonch va fayzga to'la bo'lsin! 🕊️💍",
       date: "Kecha"
     },
     {
       name: "Sardorbek",
-      message: "Do'stim Daler, chiroyli oila sohibi bo'lishing bilan tabriklayman! Qoshlaridek qora ko'zli shiringina farzandlar nasib etsin!",
+      message: "Do'stim Imronbek, chiroyli oila sohibi bo'lishing bilan tabriklayman! Qoshlaridek qora ko'zli shiringina farzandlar nasib etsin!",
       date: "Bugun"
     },
     {
       name: "Dilnoza opa",
-      message: "Mehribon opa, go'zal kelinchak bo'lib borgan xonadoningizga baxt nuri olib kiring. Doim bir-biringizni ardoqlab yashanglar!",
+      message: "Nilufar opa, go'zal kelinchak bo'lib borgan xonadoningizga baxt nuri olib kiring. Doim bir-biringizni ardoqlab yashanglar!",
       date: "Bugun"
     }
   ];
@@ -490,15 +490,15 @@ function initCalendarLinks() {
   const googleBtn = document.getElementById('add-google-cal');
   const icsBtn = document.getElementById('download-ics');
 
-  const title = encodeURIComponent("Daler & Mehribon - Nikoh To'yi");
-  const details = encodeURIComponent("Sizni baxtli kunimizning guvohi bo'lishga taklif etamiz! To'y 30-Noyabr kuni soat 14:00 da boshlanadi.");
-  const location = encodeURIComponent("Xo'jayduk qishlog'i, Urgut tumani, Samarqand viloyati (39.400759, 67.102968)");
+  const title = encodeURIComponent("Imronbek & Nilufar - Nikoh To'yi");
+  const details = encodeURIComponent("Sizni baxtli kunimizning guvohi bo'lishga taklif etamiz! To'y 22-Dekabr kuni soat 14:00 da boshlanadi.");
+  const location = encodeURIComponent("Yakkasaroy to'yxonasi, Kirip shahri, Qorako'l tumani, Buxoro viloyati");
 
   const now = new Date();
   let year = now.getFullYear();
-  if (now > new Date(`${year}-11-30T14:00:00+05:00`)) year += 1;
-  const startTime = `${year}1130T090000Z`;
-  const endTime = `${year}1130T130000Z`;
+  if (now > new Date(`${year}-12-22T14:00:00+05:00`)) year += 1;
+  const startTime = `${year}1222T090000Z`;
+  const endTime = `${year}1222T130000Z`;
 
   if (googleBtn) {
     const googleUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${startTime}/${endTime}&details=${details}&location=${location}`;
@@ -512,11 +512,11 @@ function initCalendarLinks() {
       const icsContent = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
-        'PRODID:-//Daler va Mehribon//To\'y Taklifnomasi//UZ',
+        'PRODID:-//Imronbek va Nilufar//To\'y Taklifnomasi//UZ',
         'BEGIN:VEVENT',
-        `SUMMARY:Daler & Mehribon - Nikoh To'yi`,
-        `DESCRIPTION:Sizni baxtli kunimizning guvohi bo'lishga taklif etamiz! To'y 30-Noyabr kuni soat 14:00 da boshlanadi.`,
-        `LOCATION:Xo'jayduk qishlog'i, Urgut tumani, Samarqand viloyati (39.400759, 67.102968)`,
+        `SUMMARY:Imronbek & Nilufar - Nikoh To'yi`,
+        `DESCRIPTION:Sizni baxtli kunimizning guvohi bo'lishga taklif etamiz! To'y 22-Dekabr kuni soat 14:00 da boshlanadi.`,
+        `LOCATION:Yakkasaroy to'yxonasi, Kirip shahri, Qorako'l tumani, Buxoro viloyati`,
         `DTSTART:${startTime}`,
         `DTEND:${endTime}`,
         'STATUS:CONFIRMED',
@@ -528,7 +528,7 @@ function initCalendarLinks() {
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.setAttribute('download', 'Daler_Mehribon_Toy.ics');
+      link.setAttribute('download', 'Imronbek_Nilufar_Toy.ics');
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
